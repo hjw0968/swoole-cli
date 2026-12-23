@@ -68,14 +68,14 @@ if [[ -n "$(git diff --name-only --diff-filter=U)" ]]; then
   exit 1
 fi
 
-# A new official platform workflow must not silently re-enable extra builds.
-while IFS= read -r workflow; do
+# Keep only the fork's supported files under GitHub's protected workflow directory.
+while IFS= read -r -d '' workflow; do
   case "$workflow" in
     .github/workflows/linux-x86_64.yml|.github/workflows/macos-aarch64.yml|\
     .github/workflows/publish-release.yml|.github/workflows/sync-upstream.yml) ;;
     *) echo "Removing unsupported upstream workflow: $workflow"; git rm -f -- "$workflow" ;;
   esac
-done < <(git ls-files '.github/workflows/*.yml' '.github/workflows/*.yaml')
+done < <(git ls-files -z -- .github/workflows/)
 
 # Fail closed if official changes any of our build fixes or release safeguards.
 for path in "${retired[@]}"; do
