@@ -72,7 +72,8 @@ fi
 while IFS= read -r -d '' workflow; do
   case "$workflow" in
     .github/workflows/linux-x86_64.yml|.github/workflows/macos-aarch64.yml|\
-    .github/workflows/publish-release.yml|.github/workflows/sync-upstream.yml) ;;
+    .github/workflows/publish-release.yml|.github/workflows/sync-upstream.yml|\
+    .github/workflows/build-alpine-builder-container.sh) ;;
     *) echo "Removing unsupported upstream workflow: $workflow"; git rm -f -- "$workflow" ;;
   esac
 done < <(git ls-files -z -- .github/workflows/)
@@ -90,6 +91,7 @@ for path in \
   sapi/src/builder/extension/xlswriter.php \
   sapi/scripts/patch-xlswriter3-headers.php \
   .github/scripts/publish-verified-release.sh \
+  .github/workflows/build-alpine-builder-container.sh \
   .github/workflows/publish-release.yml \
   .github/scripts/sync-upstream.sh \
   .github/workflows/sync-upstream.yml; do
