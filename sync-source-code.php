@@ -242,6 +242,16 @@ extern void show_swoole_version(void);\
     cp -rf $SRC/sapi/embed/php_embed.h ./sapi/embed
     cp -rf $SRC/sapi/embed/CREDITS ./sapi/embed
     cp -rf $SRC/sapi/embed/README.md ./sapi/embed
+    cp -f $SRC/sapi/embed/config.w32 ./sapi/embed/config.w32
+
+    # 同步 win32
+    cp -f $SRC/buildconf.bat ./buildconf.bat
+    cp -rf $SRC/win32/. ./win32
+    cp -f $SRC/sapi/cli/config.w32 ./sapi/cli/config.w32
+    cp -f $SRC/sapi/cli/cli_win32.c ./sapi/cli/cli_win32.c
+
+    sed -i.bak "/sapi\\\\phpdbg\\\\phpdbg_parser\.c.*phpdbg_lexer\.c/d" ./win32/build/Makefile
+    sed -i.bak "/sapi\\\\phpdbg\\\\phpdbg_parser\.c/d" ./win32/build/Makefile
 
     # clean file
     test -f main/main.c.backup && rm -f main/main.c.backup
